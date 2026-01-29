@@ -90,7 +90,9 @@ public class GameJFrame extends JFrame implements KeyListener, ActionListener {
 
         //显示胜利图标
         if(victory()){
-            JLabel winj = new JLabel(new ImageIcon("pic/victory.jpg"));
+          //  JLabel winj = new JLabel(new ImageIcon("pic/victory.jpg"));
+            JLabel winj = new JLabel(new ImageIcon(GameJFrame.class.getResource("/pic/victory.jpg")));
+
             winj.setBounds(203,283,197,73);
             this.getContentPane().add(winj);
         }
@@ -107,7 +109,11 @@ public class GameJFrame extends JFrame implements KeyListener, ActionListener {
             for (int j = 0; j < 4; j++) {
                 int number = data[i][j];
                 //创建一个图片ImageIcon的对象
-                ImageIcon icon = new ImageIcon("pic\\" + number + ".jpg");
+               // ImageIcon icon = new ImageIcon("pic\\" + number + ".jpg");
+               /* String p = "/pic/" + number + ".jpg";
+                System.out.println("try load: " + p);
+                System.out.println("url = " + GameJFrame.class.getResource(p)); */
+                ImageIcon icon = new ImageIcon(GameJFrame.class.getResource("/pic/" + number + ".jpg"));
 
                 //创建一个JLabel的对象（图像所放入的管理容器）
                 JLabel jLabel = new JLabel(icon);
@@ -121,7 +127,7 @@ public class GameJFrame extends JFrame implements KeyListener, ActionListener {
         }
 
         //创建美化背景图片
-        ImageIcon background = new ImageIcon("pic\\background.jpg");
+        ImageIcon background = new ImageIcon(GameJFrame.class.getResource("/pic/background.jpg"));
         JLabel back = new JLabel(background);
         back.setBounds(40, 40, 508, 560);
         this.getContentPane().add(back); //用this
@@ -187,11 +193,11 @@ public class GameJFrame extends JFrame implements KeyListener, ActionListener {
         int code = e.getKeyCode();
         if (code == 65) {
             this.getContentPane().removeAll();
-            JLabel all = new JLabel(new ImageIcon("pic\\All.jpg"));
+            JLabel all = new JLabel(new ImageIcon(GameJFrame.class.getResource("/pic/All.jpg")));
             all.setBounds(83, 134, 420, 420);
             this.getContentPane().add(all);
             //创建美化背景图片
-            ImageIcon background = new ImageIcon("pic\\background.jpg");
+            ImageIcon background = new ImageIcon(GameJFrame.class.getResource("/pic/background.jpg"));
             JLabel back = new JLabel(background);
             back.setBounds(40, 40, 508, 560);
             this.getContentPane().add(back); //用this
@@ -294,7 +300,7 @@ public class GameJFrame extends JFrame implements KeyListener, ActionListener {
             System.exit(0);
         }else if(obj == accountItem){
             JDialog dialog = new JDialog(); //创建一个弹框对象
-            JLabel J = new JLabel(new ImageIcon("pic/tz.jpg"));
+            JLabel J = new JLabel(new ImageIcon(GameJFrame.class.getResource("pic/tz.jpg")));
             J.setBounds(0,0,509,543);
             dialog.getContentPane().add(J);
             dialog.setSize(600,600);
